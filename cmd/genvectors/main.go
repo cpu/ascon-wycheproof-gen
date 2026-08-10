@@ -212,7 +212,7 @@ func write(path string, b *builder) {
 	for i := range b.tests {
 		b.tests[i].TCID = i + 1
 	}
-	f := file{Algorithm: "ASCON-AEAD128", Schema: "aead_test_schema_v1.json", NumberOfTests: len(b.tests), Header: []string{"Test vectors for Ascon-AEAD128 standardized in NIST SP 800-232.", "These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm.", "Valid vectors were independently checked against the Go implementation in this repository and the ascon-c reference implementation."}, Notes: map[string]note{
+	f := file{Algorithm: "ASCON-AEAD128", Schema: "aead_test_schema_v1.json", NumberOfTests: len(b.tests), Header: []string{"Test vectors for Ascon-AEAD128 standardized in NIST SP 800-232.", "These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm."}, Notes: map[string]note{
 		"Ktv":                {BugType: "BASIC", Description: "Known-answer test from the ascon-c reference implementation."},
 		"Pseudorandom":       {BugType: "FUNCTIONALITY", Description: "Deterministic pseudorandom inputs covering a range of lengths."},
 		"RateBoundary":       {BugType: "FUNCTIONALITY", Description: "Lengths around the 8-byte word and 16-byte rate boundaries."},
@@ -221,7 +221,7 @@ func write(path string, b *builder) {
 		"ModifiedTag":        {BugType: "AUTH_BYPASS", Description: "Exactly one authentication-tag bit was changed.", Effect: "Accepting this vector bypasses authentication."},
 		"ModifiedCiphertext": {BugType: "AUTH_BYPASS", Description: "Exactly one ciphertext bit was changed.", Effect: "Accepting this vector bypasses authentication."},
 		"ModifiedInput":      {BugType: "AUTH_BYPASS", Description: "Exactly one key, nonce, or associated-data bit was changed.", Effect: "Accepting this vector bypasses authentication."},
-	}, TestGroups: []group{{IVSize: 128, KeySize: 128, TagSize: 128, Type: "AeadTest", Source: source{Name: "ascon-c", Version: "1.3.0"}, Tests: b.tests}}}
+	}, TestGroups: []group{{IVSize: 128, KeySize: 128, TagSize: 128, Type: "AeadTest", Source: source{Name: "cpu/ascon-wycheproof-gen", Version: "0.0.1"}, Tests: b.tests}}}
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		panic(err)
 	}

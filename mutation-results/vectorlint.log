@@ -1,9 +1,9 @@
-2026/08/10 19:29:42 reading schemas from "schemas"
-2026/08/10 19:29:42 reading vectors from ["testvectors_v1"]
-2026/08/10 19:29:42 filtering vectors with "ascon_sp800_232_aead128_test.json"
-2026/08/10 19:29:42 ✅ "testvectors_v1/ascon_sp800_232_aead128_test.json": validates with "aead_test_schema_v1.json"
-2026/08/10 19:29:42 linted 1 vector files
-2026/08/10 19:29:42 valid: 1
-2026/08/10 19:29:42 invalid: 0
-2026/08/10 19:29:42 no schema: 0
-2026/08/10 19:29:42 ignored: 0
+2026/08/10 20:10:44 reading schemas from "schemas"
+2026/08/10 20:10:44 reading vectors from ["testvectors_v1"]
+2026/08/10 20:10:44 filtering vectors with "ascon_sp800_232_aead128_test.json"
+2026/08/10 20:10:44 ✅ "testvectors_v1/ascon_sp800_232_aead128_test.json": validates with "aead_test_schema_v1.json"
+2026/08/10 20:10:44 linted 1 vector files
+2026/08/10 20:10:44 valid: 1
+2026/08/10 20:10:44 invalid: 0
+2026/08/10 20:10:44 no schema: 0
+2026/08/10 20:10:44 ignored: 0

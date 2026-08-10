@@ -158,8 +158,8 @@ kills all 18 SP 800-232-specific and implementation-logic faults. This is the
 The vector schema fixes key, nonce, and tag sizes at 128 bits, so API-level
 wrong-length tests are better kept in implementation tests rather than encoded
 as ordinary `AeadTest` cases. Before an upstream PR, Wycheproof maintainers may
-wish to adjust naming, source metadata, or trim redundant pseudorandom cases;
-mutation-killing boundary and negative cases should be retained.
+wish to adjust naming or trim redundant pseudorandom cases; mutation-killing
+boundary and negative cases should be retained.
 
 ## Additional independent implementation validation
 

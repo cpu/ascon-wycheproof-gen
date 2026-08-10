@@ -4,8 +4,7 @@
   "numberOfTests": 198,
   "header": [
     "Test vectors for Ascon-AEAD128 standardized in NIST SP 800-232.",
-    "These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm.",
-    "Valid vectors were independently checked against the Go implementation in this repository and the ascon-c reference implementation."
+    "These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm."
   ],
   "notes": {
     "ByteOrder": {
@@ -51,8 +50,8 @@
       "tagSize": 128,
       "type": "AeadTest",
       "source": {
-        "name": "ascon-c",
-        "version": "1.3.0"
+        "name": "cpu/ascon-wycheproof-gen",
+        "version": "0.0.1"
       },
       "tests": [
         {

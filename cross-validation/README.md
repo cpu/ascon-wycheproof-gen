@@ -13,7 +13,7 @@ Pinned revisions used for the recorded results:
   `3eadb75ac9af42fc63e50df1620dce864a85c414`
 
 Vector SHA-256:
-`51ed3190cebf5c3db091c183d03b40d3271e60b21539efa69e2e8bd764f077d8`.
+`45605555aaf2fa9f35cc90dcbe3544c5c6d404918dac0e2e5b97170a42fa328b`.
 
 ## pyascon
 
