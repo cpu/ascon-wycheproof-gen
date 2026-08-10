@@ -1,0 +1,3 @@
+vectors=252 valid=128 invalid=124
+decrypt_attempted=252 valid_encrypt_attempted=128
+failures=0

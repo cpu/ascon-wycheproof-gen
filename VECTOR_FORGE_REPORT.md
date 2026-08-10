@@ -160,3 +160,19 @@ wrong-length tests are better kept in implementation tests rather than encoded
 as ordinary `AeadTest` cases. Before an upstream PR, Wycheproof maintainers may
 wish to adjust naming, source metadata, or trim redundant pseudorandom cases;
 mutation-killing boundary and negative cases should be retained.
+
+## Additional independent implementation validation
+
+After generation and mutation testing, the complete final file was also tested
+against two implementations not used to generate its expected outputs:
+
+- `meichlseder/pyascon` at
+  `ed24e54abf9507d26fa49b46a56091570c7e743e`: 128/128 valid exact
+  encryptions and decryptions passed; 124/124 invalid vectors were rejected.
+- `itzmeanjan/ascon` at
+  `31beb2c8bb246709872e86cafa6bbcef74c10f9d`: the same 252/252 result both
+  through one-shot calls and with AAD/plaintext/ciphertext split into one-byte
+  incremental calls.
+
+No discrepancies were found. Reproducible adapters, pinned revisions, and
+captured output are in `cross-validation/`.

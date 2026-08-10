@@ -1,0 +1,2 @@
+SUMMARY mode=one-shot total=252 valid=128 invalid=124 status_bad=0 auth_expected=252/252 encrypt_pair_match_total=128/252 valid_encrypt_pair_match=128/128 invalid_encrypt_pair_match=0/124 valid_plaintext_match=128/128 invalid_plaintext_matches_but_unauthenticated=114/124 discrepancies=0
+SUMMARY mode=bytewise total=252 valid=128 invalid=124 status_bad=0 auth_expected=252/252 encrypt_pair_match_total=128/252 valid_encrypt_pair_match=128/128 invalid_encrypt_pair_match=0/124 valid_plaintext_match=128/128 invalid_plaintext_matches_but_unauthenticated=114/124 discrepancies=0
