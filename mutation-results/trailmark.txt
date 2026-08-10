@@ -1,0 +1,7 @@
+Nodes: 36
+  Functions: 13
+  Classes: 0
+  Proxies: 20
+Call edges: 80
+Dependencies: subtle, binary, errors, bits, hex, testing
+Entrypoints: 0

@@ -1,0 +1,7 @@
+The Go Ascon implementation in internal/ascon is structurally adapted from
+Cloudflare CIRCL v1.6.5's pre-standardization Ascon implementation and updated
+to NIST SP 800-232. CIRCL is distributed under the BSD 3-Clause license; see
+LICENSES/CIRCL-BSD-3-Clause.txt.
+
+The bundled NIST known-answer test data originates from ascon-c, distributed
+under CC0 1.0; see LICENSES/ASCON-C-CC0-1.0.txt.

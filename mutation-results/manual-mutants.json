@@ -1,0 +1,92 @@
+[
+  {
+    "mutant": "big_endian_words",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "prestandard_iv",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "old_padding_bit",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "old_domain_separation",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "omit_domain_separation",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "ad_exact_block_off_by_one",
+    "baseline": "KILLED tcId=52 reason=seal",
+    "targeted": "KILLED tcId=207 reason=seal"
+  },
+  {
+    "mutant": "text_exact_block_off_by_one",
+    "baseline": "KILLED tcId=18 reason=seal",
+    "targeted": "KILLED tcId=207 reason=seal"
+  },
+  {
+    "mutant": "wrong_intermediate_rounds",
+    "baseline": "KILLED tcId=18 reason=seal",
+    "targeted": "KILLED tcId=201 reason=seal"
+  },
+  {
+    "mutant": "omit_init_key_xor_k0",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "omit_init_key_xor_k1",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "wrong_final_key_lane",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "omit_final_tag_key_xors",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "no_message_padding",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "wrong_partial_decrypt_state",
+    "baseline": "KILLED tcId=3 reason=open",
+    "targeted": "KILLED tcId=200 reason=open"
+  },
+  {
+    "mutant": "wrong_full_decrypt_state",
+    "baseline": "KILLED tcId=18 reason=open",
+    "targeted": "KILLED tcId=207 reason=open"
+  },
+  {
+    "mutant": "tag_checks_only_first_half",
+    "baseline": "KILLED tcId=96 reason=accepted-invalid",
+    "targeted": "KILLED tcId=241 reason=accepted-invalid"
+  },
+  {
+    "mutant": "omit_round_constants",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  },
+  {
+    "mutant": "wrong_x0_rotation",
+    "baseline": "KILLED tcId=1 reason=seal",
+    "targeted": "KILLED tcId=199 reason=seal"
+  }
+]
