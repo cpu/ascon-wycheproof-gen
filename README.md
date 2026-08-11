@@ -26,31 +26,32 @@ mutant-to-vector mappings. Reproducible checks against `pyascon` and the
 
 ## Reproduce
 
+The generator uses Wycheproof's `vectorgen` library so test IDs, test counts,
+canonical JSON formatting, and schema validation are handled by the same
+infrastructure as upstream Wycheproof. Until PR
+[C2SP/wycheproof#268](https://github.com/C2SP/wycheproof/pull/268) is merged,
+`go.mod` replaces the Wycheproof module with the PR branch at a pinned commit.
+The library requires Go 1.26.4 or later and the `jsonv2` experiment.
+
 ```sh
 git clone --depth=1 https://github.com/ascon/ascon-c.git vendor/ascon-c
-git clone --depth=1 https://github.com/C2SP/wycheproof.git vendor/wycheproof
 mkdir -p bin
 gcc -std=c99 -O2 \
   -Ivendor/ascon-c/crypto_aead/asconaead128/ref -Ivendor/ascon-c/tests \
   tools/reforacle/main.c \
   vendor/ascon-c/crypto_aead/asconaead128/ref/aead.c \
   -o bin/ascon-ref
-go run ./cmd/genvectors
-go test ./...
+GOFLAGS=-mod=mod GOEXPERIMENT=jsonv2 go run ./cmd/genvectors
+GOFLAGS=-mod=mod GOEXPERIMENT=jsonv2 go test ./...
 ```
 
-Validate the output against the Wycheproof schema:
-
-```sh
-cp testvectors/ascon_sp800_232_aead128_test.json vendor/wycheproof/testvectors_v1/
-(cd vendor/wycheproof && go run ./tools/vectorlint \
-  -vector-filter ascon_sp800_232_aead128_test.json)
-```
+`cmd/genvectors` validates each generated file against Wycheproof's embedded
+`aead_test_schema_v1.json` before atomically replacing the checked-in output.
 
 Run the explicit specification-fault mutants:
 
 ```sh
-python3 tools/manual_mutants.py
+GOFLAGS=-mod=mod python3 tools/manual_mutants.py
 ```
 
 The mutation runs use Gremlins v0.6.0. Full commands and classification are in

@@ -4,17 +4,18 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 
+	"github.com/c2sp/wycheproof/vectorgen"
 	"github.com/geomys/ascon-wycheproof-gen/internal/ascon"
 )
 
 type vector struct {
-	TCID    int      `json:"tcId"`
 	Comment string   `json:"comment"`
 	Flags   []string `json:"flags"`
 	Key     string   `json:"key"`
@@ -25,30 +26,24 @@ type vector struct {
 	Tag     string   `json:"tag"`
 	Result  string   `json:"result"`
 }
+
 type source struct {
 	Name    string `json:"name"`
 	Version string `json:"version"`
 }
-type group struct {
-	IVSize  int      `json:"ivSize"`
-	KeySize int      `json:"keySize"`
-	TagSize int      `json:"tagSize"`
-	Type    string   `json:"type"`
-	Source  source   `json:"source"`
-	Tests   []vector `json:"tests"`
+
+type groupTemplate struct {
+	IVSize  int    `json:"ivSize"`
+	KeySize int    `json:"keySize"`
+	TagSize int    `json:"tagSize"`
+	Type    string `json:"type"`
+	Source  source `json:"source"`
 }
+
 type note struct {
 	BugType     string `json:"bugType"`
 	Description string `json:"description"`
 	Effect      string `json:"effect,omitempty"`
-}
-type file struct {
-	Algorithm     string          `json:"algorithm"`
-	Schema        string          `json:"schema"`
-	NumberOfTests int             `json:"numberOfTests"`
-	Header        []string        `json:"header"`
-	Notes         map[string]note `json:"notes"`
-	TestGroups    []group         `json:"testGroups"`
 }
 
 type builder struct {
@@ -208,29 +203,77 @@ func addTargeted(b *builder) {
 		})
 	}
 }
-func write(path string, b *builder) {
-	for i := range b.tests {
-		b.tests[i].TCID = i + 1
-	}
-	f := file{Algorithm: "ASCON-AEAD128", Schema: "aead_test_schema_v1.json", NumberOfTests: len(b.tests), Header: []string{"Test vectors for Ascon-AEAD128 standardized in NIST SP 800-232.", "These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm."}, Notes: map[string]note{
-		"Ktv":                {BugType: "BASIC", Description: "Known-answer test from the ascon-c reference implementation."},
-		"Pseudorandom":       {BugType: "FUNCTIONALITY", Description: "Deterministic pseudorandom inputs covering a range of lengths."},
-		"RateBoundary":       {BugType: "FUNCTIONALITY", Description: "Lengths around the 8-byte word and 16-byte rate boundaries."},
-		"BytePattern":        {BugType: "FUNCTIONALITY", Description: "Structured byte patterns exercise byte ordering and state insertion."},
-		"ByteOrder":          {BugType: "FUNCTIONALITY", Description: "Nonzero bytes at distinct key and nonce positions detect incorrect byte ordering."},
-		"ModifiedTag":        {BugType: "AUTH_BYPASS", Description: "Exactly one authentication-tag bit was changed.", Effect: "Accepting this vector bypasses authentication."},
-		"ModifiedCiphertext": {BugType: "AUTH_BYPASS", Description: "Exactly one ciphertext bit was changed.", Effect: "Accepting this vector bypasses authentication."},
-		"ModifiedInput":      {BugType: "AUTH_BYPASS", Description: "Exactly one key, nonce, or associated-data bit was changed.", Effect: "Accepting this vector bypasses authentication."},
-	}, TestGroups: []group{{IVSize: 128, KeySize: 128, TagSize: 128, Type: "AeadTest", Source: source{Name: "cpu/ascon-wycheproof-gen", Version: "0.0.1"}, Tests: b.tests}}}
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
-		panic(err)
-	}
-	out, err := json.MarshalIndent(f, "", "  ")
+func rawJSON(v any) jsontext.Value {
+	out, err := json.Marshal(v)
 	if err != nil {
 		panic(err)
 	}
-	out = append(out, '\n')
-	if err = os.WriteFile(path, out, 0644); err != nil {
+	return out
+}
+
+func notes() vectorgen.RawObject {
+	entries := []struct {
+		name string
+		note note
+	}{
+		{"ByteOrder", note{BugType: "FUNCTIONALITY", Description: "Nonzero bytes at distinct key and nonce positions detect incorrect byte ordering."}},
+		{"BytePattern", note{BugType: "FUNCTIONALITY", Description: "Structured byte patterns exercise byte ordering and state insertion."}},
+		{"Ktv", note{BugType: "BASIC", Description: "Known-answer test from the ascon-c reference implementation."}},
+		{"ModifiedCiphertext", note{BugType: "AUTH_BYPASS", Description: "Exactly one ciphertext bit was changed.", Effect: "Accepting this vector bypasses authentication."}},
+		{"ModifiedInput", note{BugType: "AUTH_BYPASS", Description: "Exactly one key, nonce, or associated-data bit was changed.", Effect: "Accepting this vector bypasses authentication."}},
+		{"ModifiedTag", note{BugType: "AUTH_BYPASS", Description: "Exactly one authentication-tag bit was changed.", Effect: "Accepting this vector bypasses authentication."}},
+		{"Pseudorandom", note{BugType: "FUNCTIONALITY", Description: "Deterministic pseudorandom inputs covering a range of lengths."}},
+		{"RateBoundary", note{BugType: "FUNCTIONALITY", Description: "Lengths around the 8-byte word and 16-byte rate boundaries."}},
+	}
+	out := make(vectorgen.RawObject, 0, len(entries))
+	for _, entry := range entries {
+		out = append(out, vectorgen.ObjectMember[jsontext.Value]{Name: entry.name, Value: rawJSON(entry.note)})
+	}
+	return out
+}
+
+func write(path string, b *builder) {
+	tests := make([]jsontext.Value, len(b.tests))
+	for i, test := range b.tests {
+		tests[i] = rawJSON(test)
+	}
+	env := vectorgen.AddEnvelope{
+		Algorithm: "ASCON-AEAD128",
+		Schema:    "aead_test_schema_v1.json",
+		Header: []string{
+			"Test vectors for Ascon-AEAD128 standardized in NIST SP 800-232.",
+			"These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm.",
+		},
+		Notes: notes(),
+		GroupTemplate: rawJSON(groupTemplate{
+			IVSize: 128, KeySize: 128, TagSize: 128, Type: "AeadTest",
+			Source: source{Name: "cpu/ascon-wycheproof-gen", Version: "0.0.1"},
+		}),
+		Tests: tests,
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		panic(err)
+	}
+	tmpFile, err := os.CreateTemp(filepath.Dir(path), ".genvectors-*.json")
+	if err != nil {
+		panic(err)
+	}
+	tmp := tmpFile.Name()
+	if err := tmpFile.Close(); err != nil {
+		panic(err)
+	}
+	if err := os.Remove(tmp); err != nil {
+		panic(err)
+	}
+	defer os.Remove(tmp)
+	defer os.Remove(tmp + ".rej")
+	if err := vectorgen.Add(tmp, env, vectorgen.Options{}); err != nil {
+		panic(err)
+	}
+	if err := os.Chmod(tmp, 0644); err != nil {
+		panic(err)
+	}
+	if err := os.Rename(tmp, path); err != nil {
 		panic(err)
 	}
 }

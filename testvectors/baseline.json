@@ -1,7 +1,5 @@
 {
   "algorithm": "ASCON-AEAD128",
-  "schema": "aead_test_schema_v1.json",
-  "numberOfTests": 198,
   "header": [
     "Test vectors for Ascon-AEAD128 standardized in NIST SP 800-232.",
     "These vectors are not compatible with the pre-standardization Ascon-128a v1.2 algorithm."
@@ -43,6 +41,8 @@
       "description": "Lengths around the 8-byte word and 16-byte rate boundaries."
     }
   },
+  "numberOfTests": 198,
+  "schema": "aead_test_schema_v1.json",
   "testGroups": [
     {
       "ivSize": 128,
